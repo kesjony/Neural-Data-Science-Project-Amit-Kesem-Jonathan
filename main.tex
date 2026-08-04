@@ -1,0 +1,221 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[top=0.4in, bottom=0.5in, left=0.5in, right=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{titling}
+
+\setlength{\droptitle}{-5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=2pt, leftmargin=*}
+\titleformat{\section}
+  {\normalsize\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\small\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+
+\title{Neural Data Science Course}
+\author{Amit Heshes, Jonathan Keselman, Kesem Shapira}
+\date{June 2026}
+
+
+\begin{document}
+
+\maketitle
+\vspace{-1cm}
+
+\section{Project number and project question}
+We have chose project 4 with the following research question: Can we decode vocalizations from neural activity? Specifically, which brain area is the most important for the decoding (neural activity, audio)
+\section{Biological motivation}
+Mice use ultrasonic vocalizations (USVs) to communicate social, emotional, and arousal-related information. Here we ask whether neural activity in the medial prefrontal cortex can predict upcoming social vocalizations, thereby revealing how social communication is represented in neural population activity.
+\section{Scientific background / related work}
+
+Rodent ultrasonic vocalizations (USVs) provide a useful model for studying affective and social communication, and have been linked to the expression of negative emotional states in laboratory animals \cite{Inagaki2026}. In mice, vocalization patterns vary with social context and specific social behaviors, indicating that USVs convey socially relevant information \cite{Sangiamo2020}. Furthermore, neural populations have been identified whose activity is associated with vocal production and modulation \cite{Sharif2024}. This suggests that neural activity may contain information about upcoming vocalizations, motivating efforts to decode USVs from neural recordings and identify the most informative brain regions.
+
+\section{Modalities used}
+Neural activity will be used as the input.
+Vocalization times will be used as the target.
+\section{Data inquiry and session selection}
+
+We aim to use only sessions that contain interactions between male and female.
+Out of the five mice, we chose mice numbers: 7,8 that have the highest mean vocalization events (average of above 20). 
+A few vocalization events are not suitable for our analysis, as they do not allow a supervised learning framework. For additional analysis,
+we will start from each session alone, then continue to other sessions of the same animal. Since each mouse has different brain regions recorded, we can infer conclusions relevant to each mouse alone, which might be the basis for designing more experiments with those regions recorded.
+
+
+\section{Claim level / generalization level}
+in the first stage, we will make within session claims. according to the results, we may extend to few session.
+The analysis is per mouse; As the data contains different brain regions across different mice.
+\section{Mathematical formulation}
+
+
+The main variables in the problem are data.vocalizationTime which states when are the vocalizations, and data.spikeCounts100ms which is the neural spikes data. The input for the model are the spikes in the previous time samples as well as vocalizations existed on those times, the target is the probability of vocalization per window time (e.g per second) which is estimated via the number of vocalizations in the window. We intend to start the analysis for a simple logistic regression model, and then, if time allows, will compare it to a more sophisticated ML-decoding model. We will evaluate the results using area under curve (with the optimal value being 1). 
+
+
+\textbf{Problem Formulation:}
+
+Let
+\(
+\mathbf{X} \in \mathbb{R}^{N \times T}
+\)
+denote the neural activity matrix, where $N$ is the number of neurons and $T$ is the number of time bins, and $X_{i,t}$ is the spike count of neuron $i$ at time $t$. Using the recorded vocalization times, we define a binary target
+
+\[
+y_t =
+\begin{cases}
+1, & \text{if a vocalization occurs within } [t, t+\Delta],\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+
+where $\Delta$ is the prediction horizon. To incorporate temporal information, we define the neural state
+\(
+\mathbf{z}_t =
+[\mathbf{x}_{t-L+1}, \ldots, \mathbf{x}_t],
+\)
+
+where $\mathbf{x}_t \in \mathbb{R}^{N} $ is the population activity vector and $L$ is the history length.
+Our goal is to learn a decoder
+\(
+f_\theta : \mathbb{R}^{N \times L} \rightarrow [0,1]
+\)
+such that
+\(
+f_\theta(\mathbf{z}_t)
+\approx
+P(y_t = 1 \mid \mathbf{z}_t)
+\).
+Regularization will be used.
+\\
+We will consider the next input features:
+\begin{enumerate}
+    \item baseline 1- predicting vocalizations based on time only 
+    \item baseline 2- predicting vocalizations based on vocal history
+    \item model 1- predicting vocalizations based on neural activity
+    \item model 2 - predicting vocalizations based on neural activity and previous vocalizations
+\end{enumerate}
+
+
+
+Successful prediction above chance and shuffled controls would indicate that the recorded neural population contains information about future vocalizations.
+
+
+For the per-region analysis, we will use:
+\begin{enumerate}
+    \item “Drop region” models. We will use subsampling if needed to make sure there’s a balanced amount of cells in each region
+    \item “Region only” models
+    \item  “Shuffle region”, where the activity for the region of interest will be preserved while other brain regions are permutated.
+\end{enumerate}
+
+Brain regions and different layers will be grouped.
+
+
+\section{Unit of analysis}
+\begin{itemize}
+    \item time window- including several time samples ( determined by hyperparameter).
+    \item spike count- per time bin. 
+    \item vocalization indicator- indicator for the occurrence of vocalization per time bin. 
+    \item output probability- unitless, probability for the occurrence of a vocalization event in the next time window.
+\end{itemize}
+
+
+
+
+\section{Key definitions and labels}
+\begin{itemize}
+    \item Time window - several time bins that represent the smallest time unit for probability prediction in our data.
+    \item Vocal event - an indicator of 0 or 1 per time bin, indicating whether a vocalization occurred or not.
+    \item Spike count - amount of spikes occurring per time bin.
+\end{itemize}
+
+\section{Features / model inputs}
+The model input will be:
+\begin{itemize}
+    \item baseline 1- time index
+    \item baseline 2-  vocalization counts in $L$ previous windows
+    \item model 1- spike count from the current and the previous $L$ time windows
+    \item model 2- spike count and vocalizations in $L$ previous windows
+\end{itemize}
+
+In further analysis, some cell's activity trace will be shuffled, for measuring the importance of specific brain region cells.
+
+\section{Target / outcome}
+
+The target is the probability of vocalization occurrence in the next time window.
+
+\section{Planned analysis/model}
+The core analysis will use a simple logistic regression model (Auto-regressive). If time permits, we will compare it to a more complicated ML-deep learning approach. A permutation test will be conducted, where each time the activity of brain regions that are not the region of interest will be shuffled.
+
+\section{Validation plan}
+For separating the train and test we will use blocked cross-validation with a gap, for removing autocorrelation effects. We will make sure each fold has enough vocalization. The shuffle in the cross validation will preserve bits of the original order, in the form of the blocks. We will be convinced the model learned something non-trivial if it does better than the baselines we suggested.
+
+
+
+\section{Baselines and controls}
+We will compare the neural decoder to baselines that always predict
+\begin{enumerate}
+    \item predicting vocalizations based on time only 
+    \item predicting vocalizations based on vocal history
+    \item The mean amount of vocalizations per time window from the training set.
+
+\end{enumerate}
+
+\section{Possible confounds}
+\begin{itemize}
+    \item Temporal autocorrelation may inflate decoding performance if nearby frames appear in both train and test. We will address this using blocked cross-validation with a gap.
+  \item Class imbalance: most windows contain no vocalization. Performance will be evaluated using AUC, balanced accuracy, precision-recall AUC, and log loss.
+    \item Unequal neuron counts across regions may bias comparisons. We will control for this using matched random subsampling.
+    \item Different mice have different recorded brain regions, limiting cross-mouse generalization.
+    \item The results might suggest a connection between neural activity and vocalizations, but not causality. Conclusions will be phrased accordingly.
+
+\end{itemize}
+
+\section{Time axis and alignment assumptions}
+
+We will use the \texttt{spikeCounts100ms} representation as the primary time axis. Vocalization timestamps will be assigned to the corresponding 100 ms time bins. For each bin, a binary target variable will be constructed, indicating whether at least one vocalization occurs within the time bin. The given spike count bins are not causal, it will be referred to in the analysis.
+\section{Planned figures}
+\begin{itemize}
+    \item Figure 1: Decoding performance on different mice (with all spikes considered), comparing when the features are only spikes vs. when including previous vocalization times.
+    \item Figure 2: Decoding performance on different brain regions, including separated analysis per mouse.
+    \item Figure 3:
+     Example session showing true vocalization times and decoder output probability over time.
+\end{itemize}
+\section{Minimal deliverable and optional extension}
+\begin{itemize}
+    \item We will consider separating questions: 
+    \begin{enumerate}
+        \item Can neural activity predict that vocalization will occur soon? 
+        \item Can neural activity predict the start of a new vocalization bout? 
+    \end{enumerate}
+    \item rather then only predictging the next time window, we aim to be able to predict further future time windows. 
+    \item predicting from "future" neural activity, the previous vocalizations.
+    \item Use more sophisticated ML-model, rather than logistic regression.
+    \item Do the analysis across mice.
+    \item Add behavioral covariates, such as movement or interaction state, as controls.
+
+\end{itemize}
+\section{Negative result / failure criterion}
+If we try decoding using logistic regression and ML-based method, and both won't pass the baseline, it will be considered as a negative result that we don't find evidence for reliable decoding. In addition, if there won't be significant difference in the results when permuting different brain regions, it is also a negative result that means that there is no a single region that hold unique information important for decoding the USVs.
+
+\section{Reproducibility details}
+For reproducibility, we will state the exact sessions chosen for the analysis; the train/test splits; the configuration parameters used (including hyperparameters); and, if possible, depending on the decoding approach, the seeds used. Code will be publicly shared via github.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
