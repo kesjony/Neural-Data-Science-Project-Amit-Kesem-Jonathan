@@ -1,0 +1,34 @@
+session,mouse,stim,index,included,exclusion_reason,n_cells,n_frames,duration_s,n_vocalizations,encounter_start_s,encounter_end_s,encounter_frac,voc_outside_encounter,voc_outside_pct,n_bins,base_rate,n_positive_bins,n_bout_onsets,voc_sync_time,areas
+M2_Female_1,M2,Female,1,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Female_2,M2,Female,2,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Female_3,M2,Female,3,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Female_4,M2,Female,4,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Male_1,M2,Male,1,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Male_2,M2,Male,2,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M2_Male_3,M2,Male,3,0,"mouse M2 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Female_1,M3,Female,1,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Female_2,M3,Female,2,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Female_3,M3,Female,3,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Female_4,M3,Female,4,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Male_1,M3,Male,1,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Male_2,M3,Male,2,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Male_3,M3,Male,3,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M3_Male_4,M3,Male,4,0,"mouse M3 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M6_Female_1,M6,Female,1,0,"mouse M6 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M6_Male_1,M6,Male,1,0,"mouse M6 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M6_Male_2,M6,Male,2,0,"mouse M6 not in ('M7', 'M8')",,,,,,,,,,,,,,,
+M7_Female_1,M7,Female,1,1,,166,27281,907.8,779,299.5,603.7,0.335,0,0.0,3049,0.2535,773,110,1.65,PL:62 ACA:61 ILA:27 MOs:8 DP:7 STR:1
+M7_Female_2,M7,Female,2,1,,177,26981,897.8,941,286.5,606.4,0.356,9,0.96,3206,0.2873,921,115,1.9,PL:75 ACA:58 ILA:25 MOs:16 DP:2 STR:1
+M7_Female_3,M7,Female,3,1,,163,27060,900.4,1125,283.8,601.0,0.352,0,0.0,3178,0.3502,1113,129,1.02,PL:64 ACA:61 ILA:19 MOs:18 DP:1
+M7_Female_4,M7,Female,4,1,,212,21587,718.3,134,295.2,605.1,0.431,0,0.0,3105,0.0425,132,57,4.33,PL:77 ACA:66 MOs:37 ILA:22 DP:6 STR:3 TTd:1
+M7_Male_2,M7,Male,2,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M7_Male_3,M7,Male,3,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M7_Male_4,M7,Male,4,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M8_Female_1,M8,Female,1,0,1 vocalizations < 100,,,,,,,,,,,,,,,
+M8_Female_2,M8,Female,2,1,,130,27262,907.1,370,297.5,611.4,0.346,1,0.27,3146,0.1154,363,87,2.62,LS:31 DP:26 TTd:22 PL:21 STR:15 ILA:14 MS:1
+M8_Female_3,M8,Female,3,1,,98,27866,927.2,362,301.0,620.3,0.344,7,1.93,3200,0.1094,350,121,0.2,LS:30 TTd:15 STR:13 DP:13 MS:10 PL:9 ILA:8
+M8_Female_4,M8,Female,4,1,,139,27473,914.2,211,292.4,608.9,0.346,0,0.0,3170,0.0659,209,65,1.01,DP:29 LS:26 STR:23 TTd:22 PL:20 ILA:17 MS:2
+M8_Male_1,M8,Male,1,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M8_Male_2,M8,Male,2,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M8_Male_3,M8,Male,3,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,
+M8_Male_4,M8,Male,4,0,"stim Male not in ('Female',)",,,,,,,,,,,,,,,

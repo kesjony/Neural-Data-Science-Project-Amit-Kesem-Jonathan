@@ -7,8 +7,8 @@ __pycache__/
 venv/
 
 # Analysis outputs (regenerate with scripts/)
-results/
-figures/
+# results/
+# figures/
 
 # LaTeX build artifacts
 *.aux

@@ -1,0 +1,8 @@
+session,mouse,n_cells,max_auc,null_p95_auc,n_cells_above_null,population_p
+M7_Female_3,M7,163,0.5495,0.5459,2,0.0633
+M7_Female_2,M7,177,0.5538,0.5526,2,0.06
+M7_Female_1,M7,166,0.5716,0.5694,1,0.0
+M8_Female_2,M8,130,0.542,0.5759,0,0.11
+M8_Female_3,M8,98,0.5497,0.5566,0,0.0933
+M8_Female_4,M8,139,0.5478,0.5705,0,0.79
+M7_Female_4,M7,212,0.6214,0.6199,1,0.0667
